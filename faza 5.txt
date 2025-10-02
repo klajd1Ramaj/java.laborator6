@@ -1,0 +1,32 @@
+import java.util.Scanner;
+
+public class ScholarshipEligibility {
+    public static void main(String[] args) {
+        Scanner scanner = new Scanner(System.in);
+
+        System.out.print("Shkruaj mesataren (0.0 - 10.0): ");
+        double mesatarja = scanner.nextDouble();
+
+        System.out.print("Ke certifikat olimpiade? (true/false): ");
+        boolean kaCertifikateOlimpiade = scanner.nextBoolean();
+
+        System.out.print("Shkruaj te ardhurat familjare (>0): ");
+        int teArdhurat = scanner.nextInt();
+
+        if (mesatarja < 0.0 || mesatarja > 10.0 || teArdhurat <= 0) {
+            System.out.println("Të dhena të pavlefshme");
+            return;
+        }
+
+        if (mesatarja >= 9.5 || kaCertifikateOlimpiade) {
+            System.out.println("Burse e plote");
+            System.out.println("Arsye: mesatarja > 9.5 ose ka certifikat olimpiade");
+        } else if (mesatarja >= 8.5 && teArdhurat < 50000) {
+            System.out.println("Burse e pjesshme");
+            System.out.println("Arsye: mesatarja > 8.5 dhe të ardhurat < 50000.");
+        } else {
+            System.out.println("Nuk kualifikohet");
+            System.out.println("Arsye: nuk plotësohen kushtet për burse.");
+        }
+    }
+}

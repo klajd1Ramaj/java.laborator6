@@ -1,0 +1,37 @@
+import java.util.Scanner;
+
+public class DiscountRules {
+    public static void main(String[] args) {
+        Scanner scanner = new Scanner(System.in);
+
+        System.out.print("Shkruaj moshen: ");
+        int mosha = scanner.nextInt();
+
+        System.out.print("A je nxenes? (true/false): ");
+        boolean eshteNxenes = scanner.nextBoolean();
+
+        System.out.print("Shkruaj cmimin baze: ");
+        double cmimiBaze = scanner.nextDouble();
+
+        if (mosha <= 0 || cmimiBaze <= 0) {
+            System.out.println("Input i pavlefshem");
+            return;
+        }
+
+        double zbritja = 0.0;
+
+        if (mosha < 6) {
+            zbritja = 100.0;
+        } else if (mosha <= 18 || eshteNxenes) {
+            zbritja = 30.0;
+        } else if (mosha >= 65) {
+            zbritja = 20.0;
+        }
+
+        double totali = cmimiBaze * (1 - zbritja / 100);
+        int totaliFinal = (int) Math.round(totali);
+
+        System.out.println("Zbritje: " + (int)zbritja + "%");
+        System.out.println("Totali (lek): " + totaliFinal);
+    }
+}
